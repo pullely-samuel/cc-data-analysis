@@ -481,8 +481,9 @@ def main():
             key="end_month_filter"
         )
 
-    # Ensure end month is not before start month
+    # Validate month range
     if end_month < start_month:
+        st.warning(f"End Month cannot be before Start Month. Showing data for {month_options[start_month-1][1]} only.")
         end_month = start_month
 
     # Define periods
@@ -528,9 +529,10 @@ def main():
         )
 
     with kpi_cols[1]:
+        monthly_growth_display = format_percentage(avg_monthly_growth) if pd.notna(avg_monthly_growth) else "N/A"
         render_kpi_card(
             "Monthly Growth",
-            format_percentage(avg_monthly_growth),
+            monthly_growth_display,
             delta=None,
             show_delta=False
         )
