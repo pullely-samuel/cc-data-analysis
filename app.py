@@ -530,14 +530,14 @@ def main():
             revenue_chart = create_revenue_trend_chart(
                 target_sales, baseline_sales, target_label, baseline_label
             )
-            st.plotly_chart(revenue_chart, use_container_width=True)
+            st.plotly_chart(revenue_chart, width="stretch")
             st.markdown('</div>', unsafe_allow_html=True)
 
     with chart_row1_col2:
         with st.container():
             st.markdown('<div class="chart-container">', unsafe_allow_html=True)
             categories_chart = create_categories_chart(target_sales)
-            st.plotly_chart(categories_chart, use_container_width=True)
+            st.plotly_chart(categories_chart, width="stretch")
             st.markdown('</div>', unsafe_allow_html=True)
 
     chart_row2_col1, chart_row2_col2 = st.columns(2)
@@ -546,14 +546,14 @@ def main():
         with st.container():
             st.markdown('<div class="chart-container">', unsafe_allow_html=True)
             map_chart = create_choropleth_map(target_sales)
-            st.plotly_chart(map_chart, use_container_width=True)
+            st.plotly_chart(map_chart, width="stretch")
             st.markdown('</div>', unsafe_allow_html=True)
 
     with chart_row2_col2:
         with st.container():
             st.markdown('<div class="chart-container">', unsafe_allow_html=True)
             delivery_chart = create_delivery_satisfaction_chart(target_sales)
-            st.plotly_chart(delivery_chart, use_container_width=True)
+            st.plotly_chart(delivery_chart, width="stretch")
             st.markdown('</div>', unsafe_allow_html=True)
 
     # Bottom Row
