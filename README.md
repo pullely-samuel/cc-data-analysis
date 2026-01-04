@@ -4,7 +4,7 @@ A professional Streamlit dashboard for analyzing e-commerce sales metrics, featu
 
 ## Features
 
-- **Interactive Date Filtering**: Select year to analyze with automatic comparison to previous year
+- **Interactive Date Filtering**: Select year and month range with automatic comparison to previous year
 - **Key Performance Indicators**: Revenue, monthly growth, average order value, and total orders with trend indicators
 - **Revenue Analysis**: Monthly trend comparison between current and previous periods
 - **Product Category Analysis**: Top 10 categories by revenue with visual ranking
@@ -66,7 +66,10 @@ uv run jupyter lab EDA_Refactored.ipynb
 
 ### Header
 - Title on the left
-- Year selector on the right (applies globally to all visualizations)
+- Date filters on the right (apply globally to all visualizations):
+  - Year selector (defaults to 2023)
+  - Start Month selector
+  - End Month selector
 
 ### KPI Cards Row
 Four metric cards displaying:
