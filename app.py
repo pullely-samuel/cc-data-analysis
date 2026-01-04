@@ -438,20 +438,52 @@ def main():
     datasets = load_data()
     available_years = get_available_years(datasets["orders"])
 
-    # Header row with title and date filter
-    header_col1, header_col2 = st.columns([3, 1])
+    # Month names for filters
+    month_options = [
+        (1, "January"), (2, "February"), (3, "March"), (4, "April"),
+        (5, "May"), (6, "June"), (7, "July"), (8, "August"),
+        (9, "September"), (10, "October"), (11, "November"), (12, "December")
+    ]
+
+    # Header row with title and date filters
+    header_col1, header_col2, header_col3, header_col4 = st.columns([3, 1, 1, 1])
 
     with header_col1:
         st.title("E-commerce Sales Dashboard")
 
     with header_col2:
-        # Date range filter
+        # Year filter - default to 2023
+        default_year_index = available_years.index(2023) if 2023 in available_years else len(available_years) - 1
         selected_year = st.selectbox(
-            "Select Year",
+            "Year",
             options=available_years,
-            index=len(available_years) - 1 if available_years else 0,
+            index=default_year_index,
             key="year_filter"
         )
+
+    with header_col3:
+        # Start month filter
+        start_month = st.selectbox(
+            "Start Month",
+            options=[m[0] for m in month_options],
+            format_func=lambda x: month_options[x-1][1],
+            index=0,
+            key="start_month_filter"
+        )
+
+    with header_col4:
+        # End month filter
+        end_month = st.selectbox(
+            "End Month",
+            options=[m[0] for m in month_options],
+            format_func=lambda x: month_options[x-1][1],
+            index=11,
+            key="end_month_filter"
+        )
+
+    # Ensure end month is not before start month
+    if end_month < start_month:
+        end_month = start_month
 
     # Define periods
     target_year = selected_year
@@ -461,12 +493,12 @@ def main():
     if baseline_year not in available_years:
         baseline_year = target_year
 
-    target_label = get_date_range_string(target_year, 1, target_year, 12)
-    baseline_label = get_date_range_string(baseline_year, 1, baseline_year, 12)
+    target_label = get_date_range_string(target_year, start_month, target_year, end_month)
+    baseline_label = get_date_range_string(baseline_year, start_month, baseline_year, end_month)
 
     # Get filtered data
-    target_sales = get_enriched_sales_data(datasets, target_year, 1, target_year, 12)
-    baseline_sales = get_enriched_sales_data(datasets, baseline_year, 1, baseline_year, 12)
+    target_sales = get_enriched_sales_data(datasets, target_year, start_month, target_year, end_month)
+    baseline_sales = get_enriched_sales_data(datasets, baseline_year, start_month, baseline_year, end_month)
 
     # Calculate metrics
     target_revenue = calculate_total_revenue(target_sales)
