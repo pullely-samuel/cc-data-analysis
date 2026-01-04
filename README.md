@@ -44,24 +44,12 @@ cd cc-data-analysis
 uv sync
 ```
 
-Or with pip:
-
-```bash
-pip install pandas numpy matplotlib plotly streamlit jupyter
-```
-
 ## Running the Dashboard
 
 Start the Streamlit dashboard:
 
 ```bash
 uv run streamlit run app.py
-```
-
-Or without uv:
-
-```bash
-streamlit run app.py
 ```
 
 The dashboard will open in your default browser at `http://localhost:8501`.
